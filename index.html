@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>பவித்ரன் ❤️ லாவண்யா | திருமண விழா</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #fdf6f0; color: #2b2118; padding: 12px; padding-bottom: 105px; }
+    .container { max-width: 480px; margin: 0 auto; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    
+    /* Wedding Reception Header */
+    .header { background: linear-gradient(135deg, #7c2d12, #b45309); color: #fff; text-align: center; padding: 20px 14px 18px; }
+    .header-couple-img { width: 122px; height: 122px; border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid #fde68a; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); background: #fef3c7; }
+    .header h1 { font-size: 1.35rem; margin-bottom: 6px; }
+    .header .event-tag { font-size: 0.9rem; color: #fef3c7; font-weight: 700; line-height: 1.45; }
+    .header .blessing { font-size: 0.95rem; color: #fde68a; font-weight: 800; margin-top: 4px; }
+
+    .tabs { display: flex; background: #fef3c7; border-bottom: 1px solid #fde68a; }
+    .tab-btn { flex: 1; padding: 13px 8px; border: none; background: transparent; font-weight: 700; font-size: 0.9rem; color: #78350f; cursor: pointer; }
+    .tab-btn.active { background: #fff; color: #9a3412; border-bottom: 3px solid #9a3412; }
+    .content { padding: 16px; display: none; }
+    .content.active { display: block; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin: 12px 0 6px; color: #451a03; }
+    input, textarea { width: 100%; padding: 11px 12px; border: 1.5px solid #e5e7eb; border-radius: 10px; font-size: 0.95rem; }
+    input:focus, textarea:focus { outline: none; border-color: #b45309; }
+    
+    /* Groom & Bride Small Photo Logo (Side by Side with Text like original design) */
+    .side-toggle { display: flex; gap: 10px; margin-top: 6px; }
+    .side-btn { flex: 1; padding: 12px 8px; border: 2px solid #e5e7eb; border-radius: 12px; background: #fff; font-weight: 700; cursor: pointer; text-align: center; color: #57534e; transition: 0.2s; }
+    .side-btn.active { border-color: #9a3412; background: #fff7ed; color: #9a3412; }
+    .side-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .mini-face { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: top; border: 1.5px solid #fed7aa; flex-shrink: 0; background: #fef3c7; }
+    .side-btn.active .mini-face { border-color: #9a3412; }
+
+    .amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .amt-btn { padding: 9px; border: 1.5px solid #fed7aa; background: #fff7ed; color: #9a3412; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .primary-btn { width: 100%; padding: 14px; background: #9a3412; color: #fff; border: none; border-radius: 12px; font-size: 0.98rem; font-weight: 700; margin-top: 16px; cursor: pointer; }
+    .whatsapp-btn { background: #16a34a; }
+    
+    .brand-banner { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 14px 12px; text-align: center; margin-top: 18px; }
+    .brand-banner p { font-size: 0.88rem; color: #78350f; margin-bottom: 10px; font-weight: 600; }
+    .brand-banner button { background: #b45309; color: #fff; border: none; padding: 10px 14px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer; width: 100%; }
+    .brand-sub { font-size: 0.78rem; color: #92400e; margin-top: 6px; font-weight: 600; }
+
+    .record-box { margin-top: 20px; border-top: 1px dashed #d6d3d1; padding-top: 14px; }
+    .record-box h3 { font-size: 0.98rem; margin-bottom: 10px; color: #78350f; display: flex; justify-content: space-between; align-items: center; }
+    .print-btn { background: #f3f4f6; border: 1px solid #d1d5db; padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { border-bottom: 1px solid #f1f5f9; padding: 8px 4px; text-align: left; }
+    th { color: #78350f; }
+
+    /* Shop Header */
+    .shop-header { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    .shop-header h3 { color: #9a3412; font-size: 1.08rem; margin-bottom: 4px; }
+    .shop-header p { font-size: 0.8rem; color: #57534e; line-height: 1.45; }
+    .shop-meta { margin-top: 6px; font-size: 0.8rem; font-weight: 700; color: #78350f; background: #fef3c7; padding: 5px 8px; border-radius: 6px; display: inline-block; }
+
+    /* Sample Toggle Box */
+    .sample-box { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px; padding: 11px 12px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .sample-box input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: #16a34a; cursor: pointer; }
+    .sample-box span { font-size: 0.92rem; font-weight: 700; color: #166534; }
+
+    /* Category Pills */
+    .cat-pills { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 2px; }
+    .cat-pill { flex: 1; white-space: nowrap; padding: 8px 12px; border: 1.5px solid #e5e7eb; border-radius: 20px; background: #fff; font-size: 0.84rem; font-weight: 700; color: #57534e; cursor: pointer; text-align: center; }
+    .cat-pill.active { background: #9a3412; color: #fff; border-color: #9a3412; }
+
+    /* Product Cards with Bag Logo Preview Overlay */
+    .product-item { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid #e5e7eb; border-radius: 12px; margin-bottom: 10px; background: #fff; }
+    .thumb-wrap { position: relative; width: 72px; height: 72px; flex-shrink: 0; }
+    .prod-thumb { width: 100%; height: 100%; border-radius: 10px; object-fit: cover; border: 1.5px solid #fed7aa; background: #fef3c7; }
+    .bag-logo-badge { position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #fde68a; object-fit: cover; object-position: top; box-shadow: 0 2px 4px rgba(0,0,0,0.35); background: #fff; }
+
+    .product-info { flex: 1; min-width: 0; }
+    .product-info h4 { font-size: 0.9rem; color: #1f2937; }
+    .product-info .spec { font-size: 0.76rem; color: #6b7280; margin-top: 2px; line-height: 1.3; }
+    .product-info .price { font-size: 0.82rem; color: #9a3412; font-weight: 700; margin-top: 3px; }
+    .video-link-btn { display: inline-block; margin-top: 4px; font-size: 0.74rem; color: #1d4ed8; font-weight: 700; background: #eff6ff; border: 1px solid #bfdbfe; padding: 2px 7px; border-radius: 6px; cursor: pointer; }
+    .qty-control { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .qty-btn { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #9a3412; background: #fff7ed; color: #9a3412; font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+    .qty-val { min-width: 24px; text-align: center; font-weight: 700; font-size: 0.92rem; }
+
+    /* Custom Size Box */
+    .custom-size-box { background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 12px; margin-top: 14px; }
+    .custom-size-box h4 { font-size: 0.9rem; color: #334155; margin-bottom: 6px; }
+    .dim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .dim-grid input { padding: 8px; font-size: 0.85rem; text-align: center; }
+    .custom-note { font-size: 0.76rem; color: #64748b; margin-top: 6px; }
+
+    /* Sticky Bottom Bar */
+    .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 2px solid #fde68a; padding: 12px 16px; display: none; justify-content: space-between; align-items: center; box-shadow: 0 -4px 12px rgba(0,0,0,0.08); max-width: 480px; margin: 0 auto; z-index: 100; }
+    .sticky-bar.show { display: flex; }
+
+    /* Modals */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; justify-content: center; align-items: center; padding: 16px; z-index: 999; }
+    .modal-overlay.show { display: flex; }
+    .modal-box { background: #000; border-radius: 14px; width: 100%; max-width: 420px; overflow: hidden; position: relative; }
+    .modal-close { background: #fff; color: #000; border: none; padding: 8px 12px; font-weight: 700; width: 100%; cursor: pointer; font-size: 0.9rem; }
+    .modal-box iframe { width: 100%; height: 240px; border: none; display: block; }
+    .pay-confirm-box { background: #fff; border-radius: 16px; width: 100%; max-width: 360px; padding: 20px; text-align: center; }
+    .pay-confirm-box h3 { color: #166534; margin-bottom: 8px; font-size: 1.1rem; }
+    .pay-confirm-box p { font-size: 0.88rem; color: #4b5563; margin-bottom: 14px; line-height: 1.45; }
+
+    @media print { .tabs, .brand-banner, .primary-btn, .amt-btn, .side-toggle, label, input, .sticky-bar, .print-btn, .modal-overlay { display: none !important; } body { padding: 0; background: #fff; } .container { box-shadow: none; } }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <img id="headerCouplePhoto" class="header-couple-img" src="" alt="பவித்ரன் லாவண்யா" />
+    <h1>பவித்ரன் ❤️ லாவண்யா</h1>
+    <div class="event-tag">திருமணத்திற்கு வருகை தந்து சிறப்பித்த அனைவருக்கும் மிக்க நன்றி!</div>
+    <div class="blessing">வாழ்க வளமுடன்</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(event, 'moi')">💝 டிஜிட்டல் மொய்</button>
+    <button class="tab-btn" onclick="switchTab(event, 'shop')">🛍️ நைனா கார்மெண்ட்ஸ்</button>
+  </div>
+
+  <!-- TAB 1: DIGITAL MOI -->
+  <div id="moi" class="content active">
+    <label>யாருக்கு மொய் செலுத்த விரும்புகிறீர்கள்?</label>
+    <div class="side-toggle">
+      <div class="side-btn active" id="side-groom" onclick="selectSide('மாப்பிள்ளை வீடு (பவித்ரன்)')">
+        <div class="side-row">
+          <img id="groomPhoto" class="mini-face" src="" alt="பவித்ரன்" />
+          <span>மாப்பிள்ளை வீடு</span>
+        </div>
+        <small>பவித்ரன்</small>
+      </div>
+      <div class="side-btn" id="side-bride" onclick="selectSide('பொண்ணு வீடு (லாவண்யா)')">
+        <div class="side-row">
+          <img id="bridePhoto" class="mini-face" src="" alt="லாவண்யா" />
+          <span>பொண்ணு வீடு</span>
+        </div>
+        <small>லாவண்யா</small>
+      </div>
+    </div>
+
+    <label>பெயர்</label>
+    <input type="text" id="donorName" placeholder="உங்கள் பெயர்" />
+
+    <label>ஊர்</label>
+    <input type="text" id="donorPlace" placeholder="உங்கள் ஊர்" />
+
+    <label>மொய் தொகை (₹)</label>
+    <input type="number" id="donorAmount" placeholder="தொகையை உள்ளிடவும்" min="1" />
+    <div class="amounts">
+      <button class="amt-btn" onclick="setAmount(101)">₹101</button>
+      <button class="amt-btn" onclick="setAmount(501)">₹501</button>
+      <button class="amt-btn" onclick="setAmount(1001)">₹1,001</button>
+      <button class="amt-btn" onclick="setAmount(2001)">₹2,001</button>
+      <button class="amt-btn" onclick="setAmount(5001)">₹5,001</button>
+      <button class="amt-btn" onclick="setAmount(10001)">₹10,001</button>
+    </div>
+
+    <button class="primary-btn" onclick="payMoi()">UPI மூலம் மொய் செலுத்துக</button>
+
+    <div class="brand-banner">
+      <p>இது போன்ற ஸ்மார்ட் கிப்ட் பாக்ஸ் உங்கள் நிகழ்ச்சிக்கு வேண்டுமா?</p>
+      <button onclick="switchTab(null, 'shop')">உங்கள் நிகழ்ச்சிக்கு ஸ்மார்ட் கிப்ட் பாக்ஸ் ஆர்டர் செய்ய</button>
+      <div class="brand-sub">நைனா கார்மெண்ட்ஸ், பல்லடம்</div>
+    </div>
+
+    <div class="record-box">
+      <h3>
+        <span>வாழ்த்து & மொய் பதிவுகள்</span>
+        <button class="print-btn" onclick="window.print()">🖨️ பிரிண்ட்</button>
+      </h3>
+      <table>
+        <thead>
+          <tr><th>பெயர் (ஊர்)</th><th>வீடு</th><th>தொகை</th></tr>
+        </thead>
+        <tbody id="moiTableBody">
+          <tr><td>கார்த்திக் (திருப்பூர்)</td><td>பவித்ரன்</td><td>₹1,001</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 2: NAINA GARMENTS ORDER PORTAL -->
+  <div id="shop" class="content">
+    <div class="shop-header">
+      <h3>நைனா கார்மெண்ட்ஸ்</h3>
+      <p>16 பி, பொள்ளாச்சி மெயின் ரோடு, பல்லடம்,<br>திருப்பூர் மாவட்டம், தமிழ்நாடு, இந்தியா.</p>
+      <div class="shop-meta">GST: 33BLUPK0191C2Z7 | Contact: 9865053631</div>
+    </div>
+
+    <label class="sample-box" for="sampleToggle">
+      <input type="checkbox" id="sampleToggle" onchange="toggleSampleMode()" />
+      <span>சாம்பிள் (Sample Order)</span>
+    </label>
+
+    <div class="cat-pills">
+      <button class="cat-pill active" onclick="filterCategory(event, 'box')">🎁 ஸ்மார்ட் கிப்ட் பாக்ஸ்</button>
+      <button class="cat-pill" onclick="filterCategory(event, 'bag')">🛍️ ரிட்டர்ன் கிப்ட் பேக்</button>
+    </div>
+
+    <div id="productList"></div>
+
+    <div class="custom-size-box">
+      <h4>கஸ்டமர் சைஸ் (Custom Size in CM)</h4>
+      <div class="dim-grid">
+        <input type="number" id="custLen" placeholder="நீளம் (L) cm" min="0" />
+        <input type="number" id="custWid" placeholder="அகலம் (W) cm" min="0" />
+        <input type="number" id="custHei" placeholder="உயரம் (H) cm" min="0" />
+      </div>
+      <div class="custom-note">ஏதேனும் சந்தேகம் இருந்தால் மேலே உள்ள எண்ணைத் தொடர்பு கொள்ளவும்.</div>
+    </div>
+
+    <label>உங்கள் பெயர்</label>
+    <input type="text" id="custName" placeholder="பெயரை உள்ளிடவும்" />
+
+    <label>போன் எண்</label>
+    <input type="tel" id="custPhone" placeholder="10 இலக்க எண்" />
+
+    <label>முகவரி (Address)</label>
+    <textarea id="custAddress" rows="2" placeholder="டெலிவரி முகவரியை உள்ளிடவும்"></textarea>
+
+    <button class="primary-btn whatsapp-btn" onclick="sendWhatsAppOrder(false)">WhatsApp</button>
+    <button class="primary-btn" style="background:#1e3a8a; margin-top:10px;" onclick="payOrderUPI()">UPI மூலம் தொகை செலுத்துக</button>
+  </div>
+</div>
+
+<!-- Sticky Order Bar -->
+<div class="sticky-bar" id="stickyBar">
+  <div>
+    <div style="font-size:0.8rem; color:#6b7280;" id="totalItems">0 பீஸ்</div>
+    <div style="font-size:1.15rem; font-weight:800; color:#9a3412;" id="totalPrice">₹0</div>
+  </div>
+  <button onclick="sendWhatsAppOrder(false)" style="background:#16a34a; color:#fff; border:none; padding:10px 18px; border-radius:10px; font-weight:700; cursor:pointer;">WhatsApp</button>
+</div>
+
+<!-- YouTube Video Popup Modal -->
+<div class="modal-overlay" id="videoModal" onclick="closeVideo(event)">
+  <div class="modal-box">
+    <iframe id="ytFrame" src="" allowfullscreen></iframe>
+    <button class="modal-close" onclick="closeVideo()">✖ மூடுக (Close)</button>
+  </div>
+</div>
+
+<!-- Payment Confirmation -> WhatsApp Modal -->
+<div class="modal-overlay" id="payConfirmModal">
+  <div class="pay-confirm-box">
+    <h3>✅ UPI பேமெண்ட் உறுதிப்படுத்தல்</h3>
+    <p>தொகை செலுத்திய விவரத்தை உடனே WhatsApp-இல் அனுப்பக் கீழே உள்ள பட்டனை அழுத்தவும்.</p>
+    <button class="primary-btn whatsapp-btn" style="margin-top:0;" id="confirmWaBtn">WhatsApp</button>
+    <button class="modal-close" style="margin-top:8px; border-radius:8px; background:#f3f4f6;" onclick="document.getElementById('payConfirmModal').classList.remove('show')">பின்னர்</button>
+  </div>
+</div>
+
+<script>
+  const UPI_ID = "krishna536311@oksbi";
+  const WHATSAPP_NO = "919865053631";
+  const BULK_STEP = 10;
+
+  // உங்கள் HTML ஃபைல் இருக்கும் அதே ஃபோல்டரில் இந்தப் பெயர்களுடன் போட்டோக்களைச் சேமிக்கவும்
+  const IMAGES = {
+    headerCouple: "878009_3.png",
+    groom:        "878082.png",
+    bride:        "878081.png",
+    bagLogo:      "878009_3.png",
+    boxStandard:  "877909.jpg",
+    boxSmart:     "877876.jpg",
+    boxPremier:   "877960.png",
+    bagStandard:  "877924.jpg",
+    bagSmart:     "877922.jpg",
+    bagPremier:   "877916.jpg"
+  };
+
+  document.getElementById('headerCouplePhoto').src = IMAGES.headerCouple;
+  document.getElementById('groomPhoto').src = IMAGES.groom;
+  document.getElementById('bridePhoto').src = IMAGES.bride;
+
+  let selectedSide = "மாப்பிள்ளை வீடு (பவித்ரன்)";
+  let isSampleMode = false;
+  let activeCategory = "box";
+
+  const products = [
+    { id: 1, cat: "box", name: "ஸ்டாண்டர்ட் பாக்ஸ் (White & Black)", spec: "அளவு: 20 × 15 × 8 cm | கொள்ளளவு: சின்ன கிப்ட் / இனிப்பு", price: 150, img: IMAGES.boxStandard, ytId: "dQw4w9WgXcQ" },
+    { id: 2, cat: "box", name: "ஸ்மார்ட் பாக்ஸ் (Red Ribbon)", spec: "அளவு: 26 × 20 × 10 cm | கொள்ளளவு: நடுத்தர கிப்ட் / சட்டை", price: 210, img: IMAGES.boxSmart, ytId: "dQw4w9WgXcQ" },
+    { id: 3, cat: "box", name: "பிரீமியர் பாக்ஸ் (Premier)", spec: "அளவு: 32 × 25 × 12 cm | கொள்ளளவு: பட்டுப் புடவை / ஹேம்பர்", price: 280, img: IMAGES.boxPremier, ytId: "dQw4w9WgXcQ" },
+    { id: 4, cat: "bag", name: "மெரூன் பேக் (Maroon Bag)", spec: "அளவு: 29.2 × 24.1 × 8.9 cm | தாங்கும் எடை: ~1.5 kg", price: 60, img: IMAGES.bagStandard, ytId: "dQw4w9WgXcQ" },
+    { id: 5, cat: "bag", name: "கலர் சணல் பேக் (Jute Bag)", spec: "அளவு: 30 × 24 × 10 cm | தாங்கும் எடை: ~3 kg", price: 90, img: IMAGES.bagSmart, ytId: "dQw4w9WgXcQ" },
+    { id: 6, cat: "bag", name: "பூ போட்ட சணல் பேக் (Floral Jute)", spec: "அளவு: 25 × 20 × 13 cm | தாங்கும் எடை: ~5 kg", price: 130, img: IMAGES.bagPremier, ytId: "dQw4w9WgXcQ" }
+  ];
+
+  const cart = {};
+
+  function switchTab(ev, tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+    document.getElementById(tab).classList.add('active');
+    if (ev && ev.target) {
+      ev.target.classList.add('active');
+    } else {
+      const idx = tab === 'moi' ? 0 : 1;
+      document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+    }
+    updateStickyBar();
+  }
+
+  function selectSide(side) {
+    selectedSide = side;
+    document.getElementById('side-groom').classList.toggle('active', side.includes('பவித்ரன்'));
+    document.getElementById('side-bride').classList.toggle('active', side.includes('லாவண்யா'));
+  }
+
+  function setAmount(amt) {
+    document.getElementById('donorAmount').value = amt;
+  }
+
+  function openConfirmModal(waMessage) {
+    const modal = document.getElementById('payConfirmModal');
+    const btn = document.getElementById('confirmWaBtn');
+    btn.onclick = () => {
+      window.open(`https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent(waMessage)}`, '_blank');
+      modal.classList.remove('show');
+    };
+    modal.classList.add('show');
+  }
+
+  function payMoi() {
+    const rawName = document.getElementById('donorName').value.trim();
+    const rawPlace = document.getElementById('donorPlace').value.trim();
+    const amt = document.getElementById('donorAmount').value;
+
+    if (!amt || amt <= 0) {
+      alert("தயவுசெய்து மொய் தொகையை உள்ளிடவும்.");
+      return;
+    }
+
+    const finalName = rawName || "அன்பர்";
+    const displayPlace = rawPlace ? ` (${rawPlace})` : "";
+    const shortSide = selectedSide.includes('பவித்ரன்') ? 'பவித்ரன்' : 'லாவண்யா';
+
+    const tbody = document.getElementById('moiTableBody');
+    const row = `<tr><td>${finalName}${displayPlace}</td><td>${shortSide}</td><td>₹${amt}</td></tr>`;
+    tbody.insertAdjacentHTML('afterbegin', row);
+
+    const noteText = rawPlace ? `Moi - ${shortSide} - ${finalName} (${rawPlace})` : `Moi - ${shortSide} - ${finalName}`;
+    const upiUrl = `upi://pay?pa=${UPI_ID}&pn=NainaGarments&am=${amt}&cu=INR&tn=${encodeURIComponent(noteText)}`;
+    const waMsg = `*திருமண மொய் - UPI பேமெண்ட் தகவல்*\nவீடு: ${shortSide}\nபெயர்: ${finalName}${displayPlace}\nமொய் தொகை: *₹${amt}*\nநிலை: UPI மூலம் செலுத்தப்பட்டது`;
+
+    window.location.href = upiUrl;
+    setTimeout(() => openConfirmModal(waMsg), 1500);
+  }
+
+  function toggleSampleMode() {
+    isSampleMode = document.getElementById('sampleToggle').checked;
+    Object.keys(cart).forEach(k => cart[k] = 0);
+    renderProducts();
+    updateStickyBar();
+  }
+
+  function filterCategory(ev, cat) {
+    activeCategory = cat;
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    ev.target.classList.add('active');
+    renderProducts();
+  }
+
+  function getUnitPrice(prod) {
+    return isSampleMode ? prod.price * 2 : prod.price;
+  }
+
+  function renderProducts() {
+    const list = document.getElementById('productList');
+    const filtered = products.filter(p => p.cat === activeCategory);
+    list.innerHTML = filtered.map(p => {
+      const qty = cart[p.id] || 0;
+      const uPrice = getUnitPrice(p);
+      const badgeHtml = p.cat === 'bag' 
+        ? `<img class="bag-logo-badge" src="${IMAGES.bagLogo}" alt="logo" />` 
+        : '';
+      return `
+        <div class="product-item">
+          <div class="thumb-wrap">
+            <img class="prod-thumb" src="${p.img}" alt="${p.name}" />
+            ${badgeHtml}
+          </div>
+          <div class="product-info">
+            <h4>${p.name}</h4>
+            <div class="spec">${p.spec}</div>
+            <div class="price">₹${uPrice} / பீஸ்</div>
+            <button class="video-link-btn" onclick="openVideo('${p.ytId}')">▶ வீடியோ பார்க்க</button>
+          </div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(${p.id}, -1)">-</button>
+            <span class="qty-val" id="qty-${p.id}">${qty}</span>
+            <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function changeQty(id, direction) {
+    const step = isSampleMode ? 1 : BULK_STEP;
+    const current = cart[id] || 0;
+    const next = Math.max(0, current + (direction * step));
+    cart[id] = next;
+    const el = document.getElementById(`qty-${id}`);
+    if (el) el.innerText = next;
+    updateStickyBar();
+  }
+
+  function getTotals() {
+    let items = 0, total = 0;
+    products.forEach(p => {
+      const q = cart[p.id] || 0;
+      items += q;
+      total += q * getUnitPrice(p);
+    });
+    return { items, total };
+  }
+
+  function updateStickyBar() {
+    const { items, total } = getTotals();
+    const isShop = document.getElementById('shop').classList.contains('active');
+    const bar = document.getElementById('stickyBar');
+    document.getElementById('totalItems').innerText = `${items} பீஸ்${isSampleMode ? ' (Sample)' : ''}`;
+    document.getElementById('totalPrice').innerText = `₹${total}`;
+    bar.classList.toggle('show', isShop && items > 0);
+  }
+
+  function buildOrderMessage(isPaidViaUPI) {
+    const { items, total } = getTotals();
+    const l = document.getElementById('custLen').value.trim();
+    const w = document.getElementById('custWid').value.trim();
+    const h = document.getElementById('custHei').value.trim();
+    const hasCustom = l || w || h;
+
+    const name = document.getElementById('custName').value.trim() || "கொடுக்கப்படவில்லை";
+    const phone = document.getElementById('custPhone').value.trim() || "கொடுக்கப்படவில்லை";
+    const addr = document.getElementById('custAddress').value.trim() || "கொடுக்கப்படவில்லை";
+
+    let msg = `*நைனா கார்மெண்ட்ஸ், பல்லடம்*\n`;
+    msg += isPaidViaUPI ? `நிலை: *✅ UPI மூலம் தொகை செலுத்தப்பட்டது*\n` : `நிலை: புதிய ஆர்டர் விசாரணை\n`;
+    msg += isSampleMode ? `வகை: *சாம்பிள் ஆர்டர் (Sample)*\n` : `வகை: மொத்த ஆர்டர் (Bulk)\n`;
+    msg += `பெயர்: ${name}\nபோன்: ${phone}\nமுகவரி: ${addr}\n\n`;
+
+    products.forEach(p => {
+      if (cart[p.id] > 0) {
+        const uPrice = getUnitPrice(p);
+        msg += `• ${p.name}: ${cart[p.id]} பீஸ் (₹${cart[p.id] * uPrice})\n`;
+      }
+    });
+
+    if (hasCustom) {
+      msg += `\n*கஸ்டமர் சைஸ் (CM):* நீளம் ${l || '-'} × அகலம் ${w || '-'} × உயரம் ${h || '-'}\n`;
+    }
+
+    if (items > 0) {
+      msg += `\n*மொத்தம்: ${items} பீஸ் | ₹${total}*`;
+    }
+    return msg;
+  }
+
+  function sendWhatsAppOrder(isPaidViaUPI) {
+    const { items } = getTotals();
+    const l = document.getElementById('custLen').value.trim();
+    const w = document.getElementById('custWid').value.trim();
+    const h = document.getElementById('custHei').value.trim();
+    const hasCustom = l || w || h;
+
+    if (items === 0 && !hasCustom) {
+      alert("தயவுசெய்து ஒரு தயாரிப்பையாவது தேர்ந்தெடுக்கவும் அல்லது கஸ்டமர் சைஸை உள்ளிடவும்.");
+      return;
+    }
+
+    const msg = buildOrderMessage(isPaidViaUPI);
+    window.open(`https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function payOrderUPI() {
+    const { total } = getTotals();
+    if (total === 0) {
+      alert("முதலில் தயாரிப்புகளைத் தேர்ந்தெடுக்கவும்.");
+      return;
+    }
+    const name = document.getElementById('custName').value.trim() || "Guest";
+    const upiUrl = `upi://pay?pa=${UPI_ID}&pn=NainaGarments&am=${total}&cu=INR&tn=${encodeURIComponent('Order-' + name)}`;
+    const waMsg = buildOrderMessage(true);
+
+    window.location.href = upiUrl;
+    setTimeout(() => openConfirmModal(waMsg), 1500);
+  }
+
+  function openVideo(ytId) {
+    document.getElementById('ytFrame').src = `https://www.youtube.com/embed/${ytId}?autoplay=1`;
+    document.getElementById('videoModal').classList.add('show');
+  }
+
+  function closeVideo(ev) {
+    if (ev && ev.target !== document.getElementById('videoModal')) return;
+    document.getElementById('ytFrame').src = "";
+    document.getElementById('videoModal').classList.remove('show');
+  }
+
+  renderProducts();
+</script>
+</body>
+</html>
